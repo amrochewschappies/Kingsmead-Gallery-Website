@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="650" viewBox="0 0 900 650">
+<rect width="900" height="650" fill="#b20c68"/>
+<circle cx="730" cy="100" r="190" fill="none" stroke="#ffffff" stroke-opacity=".25" stroke-width="3"/>
+<circle cx="730" cy="100" r="125" fill="none" stroke="#ffffff" stroke-opacity=".25" stroke-width="3"/>
+<path d="M0 520 Q250 350 470 570 T900 470 V650 H0Z" fill="#062e49" opacity=".16"/>
+<text x="70" y="110" fill="#fff" font-family="Arial,sans-serif" font-size="24" font-weight="bold" letter-spacing="6">STUDENT SHOWCASE</text>
+<text x="70" y="370" fill="#fff" font-family="Arial,sans-serif" font-size="82" font-weight="bold">SMART</text>
+<text x="70" y="570" fill="#fff" font-family="Arial,sans-serif" font-size="20" letter-spacing="5">REPLACE THIS PLACEHOLDER</text>
+</svg>
