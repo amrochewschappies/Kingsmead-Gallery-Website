@@ -2149,3 +2149,42 @@ window.addEventListener("scroll", () => {
     progress
   );
 }, { passive: true });
+
+(() => {
+  const imgEl = document.getElementById("day-carousel-img");
+  const counterEl = document.getElementById("day-carousel-counter");
+  const prevBtn = document.getElementById("day-prev-btn");
+  const nextBtn = document.getElementById("day-next-btn");
+  const carouselEl = document.querySelector(".day-carousel");
+
+  if (!imgEl || !counterEl || !prevBtn || !nextBtn) return;
+
+  const totalPhotos = 29;
+  const folderPath = "assets/images/digiday"; // Update if your Image 1.jpeg..Image 29.jpeg folder differs
+  let index = 0;
+
+  const photos = Array.from({ length: totalPhotos }, (_, i) => ({
+    src: `${folderPath}/Image ${i + 1}.jpeg`,
+    alt: `Kingsmead DigiTech Day photo ${i + 1} of ${totalPhotos}`
+  }));
+
+  function renderPhoto(nextIndex) {
+    index = (nextIndex + photos.length) % photos.length;
+    imgEl.src = photos[index].src;
+    imgEl.alt = photos[index].alt;
+    counterEl.textContent = `${String(index + 1).padStart(2, "0")} / ${totalPhotos}`;
+  }
+
+  prevBtn.addEventListener("click", () => renderPhoto(index - 1));
+  nextBtn.addEventListener("click", () => renderPhoto(index + 1));
+
+  let timer = setInterval(() => renderPhoto(index + 1), 3500);
+
+  if (carouselEl) {
+    carouselEl.addEventListener("mouseenter", () => clearInterval(timer));
+    carouselEl.addEventListener("mouseleave", () => {
+      clearInterval(timer);
+      timer = setInterval(() => renderPhoto(index + 1), 2500);
+    });
+  }
+})();
